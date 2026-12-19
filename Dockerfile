@@ -1,7 +1,7 @@
 # ==============================================================================
 # Stage 1: Build (Компиляция и сборка артефакта)
 # ==============================================================================
-FROM maven:3.9.6-eclipse-temurin-21-alpine AS builder
+FROM maven:3.9-eclipse-temurin-17-alpine AS builder
 
 WORKDIR /build
 
@@ -20,10 +20,10 @@ FROM eclipse-temurin:21-jre-alpine
 
 WORKDIR /app
 
-# Копирование артефакта из этапа builder с установкой прав
-COPY --from=builder /build/target/Personal_finance-1.0-SNAPSHOT.jar ./Personal_finance-1.0-SNAPSHOT.jar
+# Копирование артефакта из этапа builder
+COPY --from=builder /build/target/*.jar ./app.jar
 
 EXPOSE 8080
 
 # Использование Exec-формы для корректного PID 1
-ENTRYPOINT ["java", "-jar", "Personal_finance-1.0-SNAPSHOT.jar"]
+ENTRYPOINT ["java", "-jar", "app.jar"]

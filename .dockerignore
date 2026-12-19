@@ -1,0 +1,15 @@
+target/
+build/
+data/
+.mvn/
+
+.git/
+.gitignore
+.idea/
+.github
+*.iml
+.vscode/
+
+Dockerfile*
+README.md
+docker-compose*.yml

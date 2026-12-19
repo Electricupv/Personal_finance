@@ -13,6 +13,36 @@
 Данные хранятся в папке `data/`. Кошелёк загружается при `login` и сохраняется при `exit`.
 Перед доходом, расходом и бюджетом категорию нужно создать командой `category`.
 
+## Запуск приложения из Docker-образа
+
+### 1. Скачать образ из GHCR
+
+docker pull ghcr.io/electricupv/personal_finance:<N>-SNAPSHOT
+
+Тег `<N>-SNAPSHOT` — номер сборки (номер запуска workflow). Список
+доступных тегов: https://github.com/Electricupv/Personal_finance/pkgs/container/personal_finance
+
+### 2. Запустить контейнер
+
+Интерактивный режим (приложение читает команды из stdin):
+
+docker run -it ghcr.io/electricupv/personal_finance:<N>-SNAPSHOT
+
+Разовый запуск (контейнер удаляется после завершения):
+
+docker run --rm ghcr.io/electricupv/personal_finance:<N>-SNAPSHOT
+
+### 3. Проверить работу
+
+Приложение выведет меню (или результат работы). Пример сеанса:
+
+(скриншот или текстовый вывод приложения)
+
+### Вариант сборки образа локально (опционально)
+
+docker build -t personal_finance:local .
+docker run -it personal_finance:local
+
 ## Команды
 Поля заполняются без кавычек.
 Названия из нескольких слов указываются в кавычках "".
